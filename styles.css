@@ -101,7 +101,6 @@ h2 {
     justify-content: center;
     gap: 8px;
     margin-bottom: 16px;
-    min-height: 108px; /* Reserve space for timer when hidden */
 }
 
 .bpm-value {
@@ -111,15 +110,20 @@ h2 {
     color: #e74c3c;
 }
 
+.bpm-value.hidden {
+    display: none;
+}
+
 .time-remaining {
-    font-size: 9rem;
+    font-size: 3rem;
     font-weight: 700;
     line-height: 1;
-    color: #e74c3c;
+    color: #dcc320;
 }
 
 .instructions, .mode-indicator {
-    margin-bottom: 32px;
+    margin-bottom: 16px;
+    margin-top: 16px;
 }
 
 .mode-indicator span {

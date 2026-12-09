@@ -19,12 +19,10 @@
         <main>
             <section id="heart-screen" class="screen active">
                 <div class="content">
-                    <h2>Heart Rate</h2>
+                    <h2>Heart Rate ❤️</h2>
                     <div class="display">
-                        <span class="bpm-value">0</span>
-                        <span class="bpm-label">BPM</span>
+                        <span class="bpm-value"></span>BPM
                     </div>
-                    <p class="instructions">Tap the button to estimate your heart rate</p>
                     <button id="tap-button" class="action-btn primary">Tap Here</button>
                     
                     <div class="btn-row" style="justify-content: center;">
@@ -52,12 +50,11 @@
                         <button id="reset-timer" class="action-btn secondary">Reset</button>
                     </div>
 
-                    <div id="timer-display" class="display">
-                        <span class="time-remaining"></span>
-                    </div>
-
                     <div id="mode-indicator" class="mode-indicator hidden">
                         <span id="mode-text"></span>
+                    </div>
+
+                    <div id="timer-display" class="display time-remaining">
                     </div>
                 </div>
             </section>

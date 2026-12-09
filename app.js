@@ -60,9 +60,13 @@
         if (bpm !== null) {
             bpmValueElement.textContent = bpm.toFixed(1);
             heartRateElement.classList.remove('pulse-anim');
+            document.querySelector('.bpm-label').classList.remove('hidden');
+            tapButton.classList.add('hidden');
         } else {
             bpmValueElement.textContent = '';
             heartRateElement.classList.add('pulse-anim');
+            document.querySelector('.bpm-label').classList.add('hidden');
+            tapButton.classList.remove('hidden');
         }
     }
 
@@ -93,6 +97,8 @@
         state.heartRate.lastTapTime = null;
         bpmValueElement.textContent = '';
         heartRateElement.classList.remove('pulse-anim');
+        document.querySelector('.bpm-label').classList.add('hidden');
+        tapButton.classList.remove('hidden');
     }
 
     // ============= TIMER LOGIC =============
@@ -264,6 +270,7 @@
 
     // ============= INITIALIZATION =============
     updateHeartRateDisplay();
+    document.querySelector('.bpm-label').classList.add('hidden');
     timerDisplay.classList.add('hidden');
 
 })();
