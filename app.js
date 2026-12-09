@@ -24,13 +24,14 @@
     const heartRateElement = document.querySelector('#heart-screen');
     const bpmValueElement = document.querySelector('.bpm-value');
     const bpmUnitElement = document.querySelector('.bpm-unit');
+    const hintElement = document.querySelector('.hint');
     const tapButton = document.getElementById('tap-button');
     const resetHeartButton = document.getElementById('reset-heart');
 
-    // Minimum taps before showing BPM estimate (at least 3 intervals)
+    // Minimum taps before showing BPM estimate
     const MIN_TAPS_FOR_BPM = 3;
-    // Maximum tap history to keep for calculation (last 10 taps)
-    const MAX_TAP_HISTORY = 10;
+    // Maximum tap history to keep for calculation
+    const MAX_TAP_HISTORY = 5;
 
     function calculateBPM() {
         if (state.heartRate.tapCount < MIN_TAPS_FOR_BPM) {
@@ -63,11 +64,13 @@
             heartRateElement.classList.remove('pulse-anim');
             bpmValueElement.classList.remove('display-none');
             bpmUnitElement.classList.remove('display-none');
+            hintElement.classList.add('hidden');
         } else {
             bpmValueElement.textContent = '';
             heartRateElement.classList.add('pulse-anim');
             bpmValueElement.classList.add('display-none');
             bpmUnitElement.classList.add('display-none');
+            hintElement.classList.remove('hidden');
         }
     }
 
@@ -131,8 +134,8 @@
 
         // Color coding: red for rest/urgent, blue for active/calm
         modeIndicator.style.backgroundColor = state.timer.mode === 'rest' 
-            ? 'rgba(231, 77, 60, 0.26)' 
-            : 'rgba(52, 152, 219, 0.24)';
+            ? 'rgba(174, 56, 43, 0.78)' 
+            : 'rgba(42, 127, 185, 0.63)';
     }
 
     function startTimer() {
