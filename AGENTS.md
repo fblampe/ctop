@@ -1,0 +1,21 @@
+# FitTrack - Health Tools App
+
+## What it is
+Single-page vanilla JS app (no build system). Two screens:
+- **Heart Rate**: Tap-based BPM estimator using inter-beat interval averaging
+- **Timer**: Alternating active/rest interval timer with audio feedback
+
+Run directly via `file:///path/to/index.html` or open `index.html` in a browser.
+
+## Important behavior
+State resets on tab navigation to prevent stale timers/heart rate. Use `resetHeartRate()` and `stopTimer()` APIs when switching screens.
+
+## Commands
+- **Run**: Open `index.html` in a browser (no npm/node needed)
+- **Start timer**: Configure durations in inputs, click "Start Timer"
+- **Get BPM**: Tap the heart button ≥3 times; reading appears after 3 intervals
+
+## Structure
+- `app.js`: IIFE with state object, heart rate logic, timer loop, navigation handlers
+- `index.html`: Entry point with screen sections and nav buttons
+- `styles.css`: Responsive mobile-first layout (no framework)
