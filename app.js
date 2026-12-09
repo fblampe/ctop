@@ -23,6 +23,7 @@
     // ============= HEART RATE LOGIC =============
     const heartRateElement = document.querySelector('#heart-screen');
     const bpmValueElement = document.querySelector('.bpm-value');
+    const bpmUnitElement = document.querySelector('.bpm-unit');
     const tapButton = document.getElementById('tap-button');
     const resetHeartButton = document.getElementById('reset-heart');
 
@@ -60,13 +61,13 @@
         if (bpm !== null) {
             bpmValueElement.textContent = bpm.toFixed(1);
             heartRateElement.classList.remove('pulse-anim');
-            document.querySelector('.bpm-label').classList.remove('hidden');
-            tapButton.classList.add('hidden');
+            bpmValueElement.classList.remove('display-none');
+            bpmUnitElement.classList.remove('display-none');
         } else {
             bpmValueElement.textContent = '';
             heartRateElement.classList.add('pulse-anim');
-            document.querySelector('.bpm-label').classList.add('hidden');
-            tapButton.classList.remove('hidden');
+            bpmValueElement.classList.add('display-none');
+            bpmUnitElement.classList.add('display-none');
         }
     }
 
@@ -97,8 +98,8 @@
         state.heartRate.lastTapTime = null;
         bpmValueElement.textContent = '';
         heartRateElement.classList.remove('pulse-anim');
-        document.querySelector('.bpm-label').classList.add('hidden');
-        tapButton.classList.remove('hidden');
+        bpmValueElement.classList.add('display-none');
+        bpmUnitElement.classList.add('display-none');
     }
 
     // ============= TIMER LOGIC =============
@@ -270,7 +271,7 @@
 
     // ============= INITIALIZATION =============
     updateHeartRateDisplay();
-    document.querySelector('.bpm-label').classList.add('hidden');
+    bpmValueElement.classList.add('display-none');
     timerDisplay.classList.add('hidden');
 
 })();
