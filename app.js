@@ -155,7 +155,7 @@
                 const elapsed = performance.now() - state.timer.startTime;
                 const secondsElapsed = Math.floor(elapsed / 1000);
                 
-                state.timer.remainingTime = activeDuration - secondsElapsed;
+                state.timer.remainingTime = (state.timer.mode === 'rest' ? restDuration : activeDuration) - secondsElapsed;
                 updateTimerDisplay();
 
                 if (state.timer.remainingTime <= 0) {

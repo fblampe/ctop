@@ -197,9 +197,9 @@ label {
 }
 
 #tap-button {
-    min-height: 80px;
+    min-height: 120px;
     min-width: 200px;
-    padding: 24px 32px;
+    padding: 36px 48px;
     font-size: 1.5rem;
     background-color: #e74c3c;
     color: white;
