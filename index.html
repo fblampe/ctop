@@ -25,8 +25,10 @@
                         <span class="bpm-label">BPM</span>
                     </div>
                     <p class="instructions">Tap the button to estimate your heart rate</p>
-                    <button id="tap-button" class="action-btn">Tap Here</button>
-                    <button id="reset-heart" class="action-btn secondary">Reset</button>
+                    <div class="btn-row">
+                        <button id="tap-button" class="action-btn primary">Tap Here</button>
+                        <button id="reset-heart" class="action-btn secondary">Reset</button>
+                    </div>
                 </div>
             </section>
 
@@ -39,10 +41,12 @@
                     </div>
                     <div class="input-group">
                         <label for="rest-duration">Rest (sec):</label>
-                        <input type="number" id="rest-duration" min="1" max="600" value="15">
+                        <input type="number" id="rest-duration" min="1" max="600" value="20">
                     </div>
-                    <button id="start-timer" class="action-btn primary">Start Timer</button>
-                    <button id="reset-timer" class="action-btn secondary">Reset</button>
+                    <div class="btn-row">
+                        <button id="start-timer" class="action-btn primary">Start Timer</button>
+                        <button id="reset-timer" class="action-btn secondary">Reset</button>
+                    </div>
                     
                     <div id="timer-display" class="display hidden">
                         <span class="time-remaining">00:00</span>

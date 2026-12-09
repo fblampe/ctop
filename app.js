@@ -69,6 +69,12 @@
     function handleTap() {
         const now = performance.now();
         
+        // Auto-reset if too slow (no tap for 2s)
+        if (state.heartRate.lastTapTime && (now - state.heartRate.lastTapTime) > 2000) {
+            resetHeartRate();
+            return;
+        }
+
         state.heartRate.tapCount++;
         state.heartRate.lastTapTime = now;
         
@@ -84,7 +90,8 @@
     function resetHeartRate() {
         state.heartRate.tapCount = 0;
         state.heartRate.taps = [];
-        bpmValueElement.textContent = '0';
+        state.heartRate.lastTapTime = null;
+        bpmValueElement.textContent = '';
         heartRateElement.classList.remove('pulse-anim');
     }
 
@@ -123,7 +130,7 @@
 
     function startTimer() {
         const activeDuration = parseInt(activeDurationInput.value) || 30;
-        const restDuration = parseInt(restDurationInput.value) || 15;
+        const restDuration = parseInt(restDurationInput.value) || 20;
 
         if (activeDuration <= 0 || restDuration <= 0) {
             alert('Please enter valid durations (greater than 0)');
@@ -159,9 +166,9 @@
                         state.timer.startTime = performance.now();
                         state.timer.remainingTime = restDuration;
                     } else {
-                        state.timer.mode = 'active';
                         state.timer.startTime = performance.now();
                         state.timer.remainingTime = activeDuration;
+                        state.timer.mode = 'active';
                     }
                     
                     updateTimerDisplay();
