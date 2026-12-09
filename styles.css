@@ -101,35 +101,32 @@ h2 {
     justify-content: center;
     gap: 8px;
     margin-bottom: 16px;
+    min-height: 108px; /* Reserve space for timer when hidden */
 }
 
-.bpm-value, .time-remaining {
-    font-size: 6rem;
+.bpm-value {
+    font-size: 5rem;
     font-weight: 700;
     line-height: 1;
     color: #e74c3c;
 }
 
 .time-remaining {
-    color: #2c3e50;
-}
-
-.bpm-label, .bpm-unit {
-    font-size: 2rem;
-    color: #7f8c8d;
+    font-size: 9rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #e74c3c;
 }
 
 .instructions, .mode-indicator {
-    color: #7f8c8d;
     margin-bottom: 32px;
-    font-size: 1rem;
 }
 
 .mode-indicator span {
     padding: 8px 16px;
     border-radius: 20px;
     background-color: rgba(44, 62, 80, 0.1);
-    color: #7f8c8d;
+    font-size: 1.5rem;
 }
 
 input[type="number"] {
@@ -148,6 +145,11 @@ input[type="number"]:focus {
     border-color: #3498db;
 }
 
+.input-group {
+    width: 100%;
+    max-width: 300px;
+}
+
 label {
     display: block;
     text-align: center;
@@ -156,10 +158,27 @@ label {
     font-size: 0.9rem;
 }
 
-.input-group {
-    width: 100%;
-    max-width: 300px;
-    margin-bottom: 12px;
+input[type="number"] {
+    cursor: text;
+    user-select: text;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: inset 0 0 0 2px rgba(52, 152, 219, 0.3);
+}
+
+.spacer {
+    height: 16px;
+}
+
+.action-btn.primary {
+    margin-bottom: 8px;
+}
+
+.reset-row {
+    margin-top: 4px;
 }
 
 .btn-row {

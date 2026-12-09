@@ -124,8 +124,8 @@
 
         // Color coding: red for rest/urgent, blue for active/calm
         modeIndicator.style.backgroundColor = state.timer.mode === 'rest' 
-            ? 'rgba(231, 76, 60, 0.1)' 
-            : 'rgba(52, 152, 219, 0.1)';
+            ? 'rgba(231, 77, 60, 0.26)' 
+            : 'rgba(52, 152, 219, 0.24)';
     }
 
     function startTimer() {
@@ -189,8 +189,6 @@
 
     function resetTimer() {
         stopTimer();
-        activeDurationInput.value = 30;
-        restDurationInput.value = 15;
         timerDisplay.classList.add('hidden');
         modeIndicator.classList.add('hidden');
     }

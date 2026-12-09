@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>FitTrack</title>
+    <title>Health Tools</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -11,8 +11,8 @@
         <header>
             <h1>What do you need?</h1>
             <nav>
-                <button id="nav-heart" class="nav-btn active" data-screen="heart">Heart Rate</button>
-                <button id="nav-timer" class="nav-btn" data-screen="timer">Timer</button>
+                <button id="nav-heart" class="nav-btn active" data-screen="heart">❤️ Heart Rate</button>
+                <button id="nav-timer" class="nav-btn" data-screen="timer">⏱️ Timer</button>
             </nav>
         </header>
 
@@ -40,22 +40,24 @@
                         <label for="active-duration">Active (sec):</label>
                         <input type="number" id="active-duration" min="1" max="600" value="30">
                     </div>
+                    <div class="spacer"></div>
                     <div class="input-group">
                         <label for="rest-duration">Rest (sec):</label>
                         <input type="number" id="rest-duration" min="1" max="600" value="20">
                     </div>
+                    <div class="spacer"></div>
                     <button id="start-timer" class="action-btn primary">Start Timer</button>
                     
-                    <div class="btn-row" style="justify-content: center;">
+                    <div class="btn-row reset-row" style="justify-content: center;">
                         <button id="reset-timer" class="action-btn secondary">Reset</button>
                     </div>
-                    
-                    <div id="timer-display" class="display hidden">
-                        <span class="time-remaining">00:00</span>
+
+                    <div id="timer-display" class="display">
+                        <span class="time-remaining"></span>
                     </div>
 
                     <div id="mode-indicator" class="mode-indicator hidden">
-                        <span id="mode-text">Mode</span>
+                        <span id="mode-text"></span>
                     </div>
                 </div>
             </section>
