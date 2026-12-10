@@ -13,45 +13,45 @@
         <header>
             <h1>What do you need?</h1>
             <nav>
-                <button id="nav-heart" class="nav-btn active" data-screen="heart">❤️ Heart Rate</button>
-                <button id="nav-timer" class="nav-btn" data-screen="timer">⏱️ Timer</button>
+                <button id="nav-heart" class="nav-btn active" data-screen="heart">❤️ heart rate</button>
+                <button id="nav-timer" class="nav-btn" data-screen="timer">⏱️ timer</button>
             </nav>
         </header>
 
         <main>
             <section id="heart-screen" class="screen active">
                 <div class="content">
-                    <h2>❤️ Heart Rate</h2>
+                    <h2>❤️ heart rate</h2>
                     <div class="display">
                         <span class="bpm-value display-none"></span>
                         <span class="bpm-unit display-none">BPM</span>
-                        <p class="hint hidden">Tap the button repeatedly</p>
+                        <p class="hint hidden">tap the button repeatedly</p>
                     </div>
-                    <button id="tap-button" class="action-btn primary">Tap Here</button>
+                    <button id="tap-button" class="action-btn primary">tap here</button>
                     
                     <div class="btn-row" style="justify-content: center;">
-                        <button id="reset-heart" class="action-btn secondary">Reset</button>
+                        <button id="reset-heart" class="action-btn secondary">reset</button>
                     </div>
                 </div>
             </section>
 
             <section id="timer-screen" class="screen">
                 <div class="content">
-                    <h2>⏱️ Timer</h2>
+                    <h2>⏱️ timer</h2>
                     <div class="input-group">
-                        <label for="active-duration">Active (sec):</label>
+                        <label for="active-duration">active (sec):</label>
                         <input type="number" id="active-duration" min="1" max="600" value="30">
                     </div>
                     <div class="spacer"></div>
                     <div class="input-group">
-                        <label for="rest-duration">Rest (sec):</label>
+                        <label for="rest-duration">rest (sec):</label>
                         <input type="number" id="rest-duration" min="1" max="600" value="20">
                     </div>
                     <div class="spacer"></div>
-                    <button id="start-timer" class="action-btn primary">Start Timer</button>
+                    <button id="start-timer" class="action-btn primary">start</button>
                     
                     <div class="btn-row reset-row" style="justify-content: center;">
-                        <button id="reset-timer" class="action-btn secondary">Reset</button>
+                        <button id="reset-timer" class="action-btn secondary">reset</button>
                     </div>
 
                     <div id="mode-indicator" class="mode-indicator hidden">

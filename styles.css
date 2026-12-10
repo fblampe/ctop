@@ -139,18 +139,16 @@ h2 {
     font-size: 3rem;
     font-weight: 700;
     line-height: 1;
-    color: #dcc320;
 }
 
 .instructions, .mode-indicator {
     margin-bottom: 16px;
     margin-top: 16px;
+    border-radius: 20px;
 }
 
 .mode-indicator span {
     padding: 8px 16px;
-    border-radius: 20px;
-    background-color: rgba(44, 62, 80, 0.1);
     font-size: 1.5rem;
 }
 

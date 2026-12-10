@@ -218,7 +218,8 @@
 
         oscillator.type = 'sine';
         oscillator.frequency.value = state.timer.mode === 'rest' ? 440 : 220; // A4 or A3
-        gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+        
+        gainNode.gain.setValueAtTime(0.5, audioContext.currentTime);
         
         oscillator.start();
         
