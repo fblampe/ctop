@@ -26,3 +26,7 @@ State resets on tab navigation to prevent stale timers/heart rate. Use `resetHea
 - `app.js`: IIFE with state object, heart rate logic, timer loop, navigation handlers
 - `index.html`: Entry point with screen sections and nav buttons
 - `styles.css`: Responsive mobile-first layout (no framework)
+- PWA files (same folder):
+  - `manifest.json`: app metadata + theme/icons
+  - `icon.svg`: all-white app icon
+  - `sw.js`: cache-add-on-install service worker with stale-while-revalidate
