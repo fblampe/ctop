@@ -103,6 +103,7 @@
         heartRateElement.classList.remove('pulse-anim');
         bpmValueElement.classList.add('display-none');
         bpmUnitElement.classList.add('display-none');
+        hintElement.classList.remove('hidden');
     }
 
     // ============= TIMER LOGIC =============
