@@ -1,0 +1,24 @@
+{
+  "name": "mecfs-app",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fblampe/ctop.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/fblampe/ctop/issues"
+  },
+  "homepage": "https://github.com/fblampe/ctop#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "playwright": "^1.65.2"
+  }
+}

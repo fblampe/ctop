@@ -1,4 +1,4 @@
-// FitTrack - Heart Rate Estimator & Timer App
+// ctop - Heart Rate Estimator & Timer App
 (function() {
     'use strict';
 
@@ -192,14 +192,8 @@
         requestAnimationFrame(loop);
     }
 
-    function stopTimer() {
-        state.timer.isActive = false;
-        timerDisplay.classList.add('hidden');
-        modeIndicator.classList.add('hidden');
-    }
-
     function resetTimer() {
-        stopTimer();
+        state.timer.isActive = false;
         timerDisplay.classList.add('hidden');
         modeIndicator.classList.add('hidden');
     }
@@ -208,9 +202,13 @@
     let audioContext = null;
     
     function playBeep() {
-        if (!audioContext) {
-            audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        }
+        try {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        } catch (e) { }
+
+        if (!audioContext) return;
 
         const oscillator = audioContext.createOscillator();
         const gainNode = audioContext.createGain();
@@ -251,7 +249,7 @@
             if (targetScreen === 'heart') {
                 resetHeartRate();
             } else if (targetScreen === 'timer') {
-                stopTimer();
+                resetTimer();
             }
         });
     });

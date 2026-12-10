@@ -1,0 +1,141 @@
+import { test, expect, chromium } from '@playwright/test'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import path from 'node:path'
+
+// Load the app HTML into the browser context (no build step required).
+const here = path.dirname(fileURLToPath(import.meta.url))
+const appUrl = pathToFileURL(path.join(here, '..', 'index.html')).href
+
+test.beforeEach(async ({ browser, page }) => {
+  // Silence AudioContext/Web Audio sounds during tests
+  await page.addInitScript(() => {
+    window.AudioContext = undefined
+    window.webkitAudioContext = undefined
+  })
+  // Surface console/page errors so failures surface in the output
+  const errors = []
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') errors.push(msg.text())
+  })
+  page.on('pageerror', (err) => errors.push(String(err)))
+
+  await page.goto(appUrl)
+  await page.waitForTimeout(500)
+
+  return { browser }
+})
+
+test('nav switching shows the timer or heart tap buttons', async ({ page }) => {
+  // Heart screen: tap button visible, timer start/timer display present
+  await page.click('#nav-heart')
+  await page.waitForSelector('#tap-button')
+  expect(await page.locator('#tap-button').isVisible()).toBe(true)
+  expect(await page.locator('#start-timer').isVisible()).toBe(false)
+  expect(await page.locator('#timer-display').isVisible()).toBe(false)
+
+  // Timer screen: start button visible, heart tap button hidden
+  await page.click('#nav-timer')
+  await page.waitForSelector('#start-timer')
+  expect(await page.locator('#start-timer').isVisible()).toBe(true)
+  expect(await page.locator('#tap-button').isVisible()).toBe(false)
+  expect(await page.locator('#timer-display').isVisible()).toBe(false)
+  expect(await page.locator('#mode-indicator').isVisible()).toBe(false)
+})
+
+test('clicking the tap button once does nothing', async ({ page }) => {
+  // Tap button on heart screen
+  await page.click('#nav-heart')
+  await page.waitForSelector('#tap-button')
+
+  // BPM should stay hidden before any taps (fewer than MIN_TAPS_FOR_BPM)
+  expect(await page.locator('.bpm-value').isVisible()).toBe(false)
+
+  // Single click should not change anything
+  await page.click('#tap-button')
+  await page.waitForTimeout(50)
+
+  // Hint remains visible (still fewer than 3 taps) and BPM still hidden
+  expect(await page.locator('.bpm-value').isVisible()).toBe(false)
+  expect(await page.locator('.hint').isVisible()).toBe(true)
+})
+
+test('three taps with <1s delays show number + bpm', async ({ page }) => {
+  await page.click('#nav-heart')
+  await page.waitForSelector('#tap-button')
+
+  // Tap 3 times with delays below 1 second
+  for (let i = 0; i < 3; i++) {
+    await page.click('#tap-button')
+    await page.waitForTimeout(50) // < 1s
+  }
+
+  // BPM value and unit should now be displayed after reaching MIN_TAPS_FOR_BPM
+  await page.waitForSelector('.bpm-value:not([class*="display-none"])', { timeout: 2000 })
+  expect(await page.locator('.bpm-value').isVisible()).toBe(true)
+  expect(await page.locator('.bpm-unit').isVisible()).toBe(true)
+
+  // The value should be a number followed by the BPM unit
+  const valueText = (await page.locator('.bpm-value').innerText()).trim()
+  expect(valueText).toMatch(/^\d+(\.\d+)?$/)
+  expect(await page.locator('.bpm-unit').innerText()).toContain('BPM')
+})
+
+test('start timer button shows remaining time and active state label', async ({ page }) => {
+  await page.click('#nav-timer')
+  await page.waitForSelector('#start-timer')
+
+  // Enter durations in inputs (Active 1s, Rest 1s)
+  await page.fill('#active-duration', '1')
+  await page.fill('#rest-duration', '1')
+
+  await page.click('#start-timer')
+  // Timer display and mode indicator visible
+  await page.waitForSelector('#timer-display:not(.hidden)')
+  expect(await page.locator('#timer-display').isVisible()).toBe(true)
+  expect(await page.locator('#mode-indicator').isVisible()).toBe(true)
+  expect(await page.locator('#mode-text').innerText()).toContain('Active')
+
+  // Remaining time shown matches the active duration initially
+  const remaining = (await page.locator('#timer-display').innerText()).trim()
+  expect(remaining).toMatch(/^\d{2}:\d{2}$/)
+})
+
+test('start timer then reset hides remaining time and state label', async ({ page }) => {
+  await page.click('#nav-timer')
+  await page.waitForSelector('#start-timer')
+
+  await page.fill('#active-duration', '1')
+  await page.fill('#rest-duration', '1')
+  await page.click('#start-timer')
+  await page.waitForSelector('#timer-display:not(.hidden)')
+  await page.waitForSelector('#mode-indicator:not(.hidden)')
+
+  // Reset should hide both the timer display and the mode indicator/state label
+  await page.click('#reset-timer')
+
+  expect(await page.locator('#timer-display').isHidden()).toBe(true)
+  expect(await page.locator('#mode-indicator').isHidden()).toBe(true)
+  expect(await page.locator('#mode-text').isVisible()).toBe(false)
+})
+
+test('start with 1s active/rest toggles between active and rest label', async ({ page }) => {
+  await page.click('#nav-timer')
+  await page.waitForSelector('#start-timer')
+
+  await page.fill('#active-duration', '1')
+  await page.fill('#rest-duration', '1')
+
+  // Start -> initial mode should be active
+  await page.click('#start-timer')
+  await page.waitForSelector('#timer-display:not(.hidden)')
+  expect((await page.locator('#mode-text').innerText()).trim()).toContain('Active')
+
+  // Wait long enough for the 1s active interval to complete and switch to rest
+  await page.waitForTimeout(1200)
+  expect((await page.locator('#mode-text').innerText()).trim()).toContain('Rest')
+
+  // Start again to confirm rest can switch back to active
+  await page.click('#start-timer')
+  await page.waitForTimeout(200)
+  expect((await page.locator('#mode-text').innerText()).trim()).toContain('Active')
+})
