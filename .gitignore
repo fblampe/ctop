@@ -1,0 +1,11 @@
+# Dependencies
+node_modules/
+
+# Playwright test artifacts
+test-results/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
