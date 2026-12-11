@@ -28,5 +28,6 @@ State resets on tab navigation to prevent stale timers/heart rate. Use `resetHea
 - `styles.css`: Responsive mobile-first layout (no framework)
 - PWA files (same folder):
   - `manifest.json`: app metadata + theme/icons
-  - `icon.svg`: all-white app icon
+  - `icon.svg`: app icon
+  - `icon-192.png`: 192x192 PNG icon
   - `sw.js`: cache-add-on-install service worker with stale-while-revalidate

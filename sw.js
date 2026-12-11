@@ -1,7 +1,7 @@
 // Minimal PWA service worker — app shell cached with true stale-while-revalidate.
 const CACHE = 'ctop-app-shell';
 
-const APP_FILES = ['index.html', 'styles.css', 'app.js', 'manifest.json', 'icon.svg'];
+const APP_FILES = ['index.html', 'styles.css', 'app.js', 'manifest.json', 'icon.svg', 'icon-192.png'];
 
 // Pre-cache the app shell on install so it's available offline after install.
 self.addEventListener('install', (event) => {
