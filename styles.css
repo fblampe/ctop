@@ -80,6 +80,26 @@ main {
     display: block;
 }
 
+/* Sideways slide animation on screen switch (swipe / nav) */
+.screen.swipe-in {
+    animation: screen-slide-in 0.28s ease-out;
+}
+
+@keyframes screen-slide-in {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}
+
+/* Old screen slides out as the new screen takes over */
+.screen.swipe-out {
+    animation: screen-slide-out 0.28s ease-out;
+}
+
+@keyframes screen-slide-out {
+    from { transform: translateX(0); }
+    to { transform: translateX(100%); }
+}
+
 .content {
     display: flex;
     flex-direction: column;

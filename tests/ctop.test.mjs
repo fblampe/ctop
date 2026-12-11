@@ -139,3 +139,72 @@ test('start with 1s active/rest toggles between active and rest label', async ({
   await page.waitForTimeout(200)
   expect((await page.locator('#mode-text').innerText()).trim()).toContain('Active')
 })
+
+test('swiping on heart screen toggles to timer screen and back', async ({ page }) => {
+  // Start on heart screen (beforeEach resets to heart)
+  await page.click('#nav-heart')
+  await page.waitForSelector('#tap-button')
+  expect((await page.locator('#start-timer').isVisible())).toBe(false)
+
+  // Simulate a left-to-right touch swipe on the heart screen (dispatch pointer events)
+  await page.evaluate(() => {
+    const start = { clientX: 100, clientY: 100 };
+    const end = { clientX: 180, clientY: 100 };
+    const dispatch = (type, x, y) => {
+      const ev = new PointerEvent(type, {
+        bubbles: true,
+        cancelable: true,
+        pointerId: 1,
+        pointerType: 'touch',
+        isPrimary: true,
+        clientX: x,
+        clientY: y,
+      });
+      document.dispatchEvent(ev);
+    };
+    dispatch('pointerdown', start.clientX, start.clientY);
+    dispatch('pointermove', 140, 100);
+    dispatch('pointermove', 160, 100);
+    dispatch('pointerup', end.clientX, end.clientY);
+  });
+
+  // Timer screen should be active after swipe
+  await page.waitForSelector('#start-timer', { timeout: 2000 })
+  expect(await page.locator('#timer-screen').evaluate((el) => el.classList.contains('active'))).toBe(true)
+  expect(await page.locator('#start-timer').isVisible()).toBe(true)
+  expect(await page.locator('#tap-button').isVisible()).toBe(false)
+  // Nav buttons toggle to match the current screen
+  expect(await page.locator('#nav-timer').evaluate((el) => el.classList.contains('active'))).toBe(true)
+  expect(await page.locator('#nav-heart').evaluate((el) => el.classList.contains('active'))).toBe(false)
+
+  // Right-to-left swipe back to heart
+  await page.evaluate(() => {
+    const start = { clientX: 180, clientY: 100 };
+    const end = { clientX: 100, clientY: 100 };
+    const dispatch = (type, x, y) => {
+      const ev = new PointerEvent(type, {
+        bubbles: true,
+        cancelable: true,
+        pointerId: 1,
+        pointerType: 'touch',
+        isPrimary: true,
+        clientX: x,
+        clientY: y,
+      });
+      document.dispatchEvent(ev);
+    };
+    dispatch('pointerdown', start.clientX, start.clientY);
+    dispatch('pointermove', 140, 100);
+    dispatch('pointermove', 120, 100);
+    dispatch('pointerup', end.clientX, end.clientY);
+  });
+
+  // Heart screen should be active again after swipe
+  await page.waitForSelector('#tap-button', { timeout: 2000 })
+  expect(await page.locator('#heart-screen').evaluate((el) => el.classList.contains('active'))).toBe(true)
+  expect(await page.locator('#tap-button').isVisible()).toBe(true)
+  expect(await page.locator('#start-timer').isVisible()).toBe(false)
+  // Nav buttons toggle to match the current screen
+  expect(await page.locator('#nav-heart').evaluate((el) => el.classList.contains('active'))).toBe(true)
+  expect(await page.locator('#nav-timer').evaluate((el) => el.classList.contains('active'))).toBe(false)
+})

@@ -26,7 +26,7 @@
     const bpmUnitElement = document.querySelector('.bpm-unit');
     const hintElement = document.querySelector('.hint');
     const tapButton = document.getElementById('tap-button');
-    const resetHeartButton = document.getElementById('reset-heart');
+    const resetHeartRateButton = document.getElementById('reset-heart');
 
     // Minimum taps before showing BPM estimate
     const MIN_TAPS_FOR_BPM = 3;
@@ -247,17 +247,85 @@
             document.getElementById(`${targetScreen}-screen`).classList.add('active');
 
             // Reset state when switching screens
-            if (targetScreen === 'heart') {
-                resetHeartRate();
-            } else if (targetScreen === 'timer') {
-                resetTimer();
-            }
+            resetHeartRate();
+            resetTimer();
         });
     });
 
+    // ============= SWIPE NAVIGATION (mobile) =============
+    let swipeActive = false;
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+
+    function onSwipeStart(e) {
+        if (e.pointerType !== 'touch') return;
+        swipeActive = true;
+        swipeStartX = e.clientX;
+        swipeStartY = e.clientY;
+    }
+
+    function onSwipeMove(e) {
+        if (!swipeActive) return;
+    }
+
+    function onSwipeEnd(e) {
+        if (!swipeActive) return;
+        swipeActive = false;
+        const dx = e.clientX - swipeStartX;
+        const dy = e.clientY - swipeStartY;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy)) {
+            toggleScreen();
+        }
+    }
+
+    function toggleScreen() {
+        const heartScreen = document.getElementById('heart-screen');
+        const timerScreen = document.getElementById('timer-screen');
+        const screens = [heartScreen, timerScreen];
+
+        const heartBtn = document.getElementById('nav-heart');
+        const timerBtn = document.getElementById('nav-timer');
+        const navButtons = [heartBtn, timerBtn];
+
+        // Screen leaving (slides out) and screen entering (slides in)
+        const outgoing = screens.find((screen) => screen.classList.contains('active'));
+        const incoming = screens.find((screen) => !screen.classList.contains('active'));
+        let switched = false;
+
+        let navButtonOutgoing = navButtons.find((btn) => btn.classList.contains('active'));
+        let navButtonIncoming = navButtons.find((btn) => !btn.classList.contains('active'));
+        navButtonOutgoing.classList.remove('active');
+        navButtonIncoming.classList.add('active');
+
+        // Keep the outgoing screen active so the slide-out animation renders;
+        // it slides away first, then we switch screens and slide the incoming
+        // screen in. Switched only happens after the slide-out finishes.
+        outgoing.classList.add('swipe-out');
+        
+        function switchScreens() {
+            if (switched) return;
+            switched = true;
+
+            outgoing.classList.remove('active', 'swipe-out', 'swipe-in');
+            incoming.classList.add('active', 'swipe-in');
+            
+            resetTimer();
+            resetHeartRate();
+        }
+
+        // Switch after the slide-out animation finishes, using animationend
+        // with a fallback timeout in case the event doesn't fire
+        outgoing.addEventListener('animationend', switchScreens, { once: true });
+        setTimeout(switchScreens, 300);
+    }
+
+    document.addEventListener('pointerdown', onSwipeStart);
+    document.addEventListener('pointermove', onSwipeMove);
+    document.addEventListener('pointerup', onSwipeEnd);
+
     // ============= EVENT LISTENERS =============
     tapButton.addEventListener('click', handleTap);
-    resetHeartButton.addEventListener('click', resetHeartRate);
+    resetHeartRateButton.addEventListener('click', resetHeartRate);
 
     startTimerBtn.addEventListener('click', startTimer);
     resetTimerBtn.addEventListener('click', resetTimer);
