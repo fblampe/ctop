@@ -62,13 +62,11 @@
         const bpm = calculateBPM();
         if (bpm !== null) {
             bpmValueElement.textContent = bpm.toFixed();
-            heartRateElement.classList.remove('pulse-anim');
             bpmValueElement.classList.remove('display-none');
             bpmUnitElement.classList.remove('display-none');
             hintElement.classList.add('hidden');
         } else {
             bpmValueElement.textContent = '';
-            heartRateElement.classList.add('pulse-anim');
             bpmValueElement.classList.add('display-none');
             bpmUnitElement.classList.add('display-none');
             hintElement.classList.remove('hidden');
@@ -101,7 +99,6 @@
         state.heartRate.taps = [];
         state.heartRate.lastTapTime = null;
         bpmValueElement.textContent = '';
-        heartRateElement.classList.remove('pulse-anim');
         bpmValueElement.classList.add('display-none');
         bpmUnitElement.classList.add('display-none');
         hintElement.classList.remove('hidden');

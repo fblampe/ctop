@@ -258,11 +258,6 @@ input[type="number"]:focus {
     color: #2c3e50 !important;
 }
 
-.action-btn.secondary {
-    background-color: #bdc3c7;
-    color: #2c3e50;
-}
-
 #tap-button {
     min-height: 120px;
     min-width: 200px;
