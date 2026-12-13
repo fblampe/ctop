@@ -60,7 +60,7 @@
     function updateHeartRateDisplay() {
         const bpm = calculateBPM();
         if (bpm !== null) {
-            bpmValueElement.textContent = bpm.toFixed(1);
+            bpmValueElement.textContent = bpm.toFixed();
             heartRateElement.classList.remove('pulse-anim');
             bpmValueElement.classList.remove('display-none');
             bpmUnitElement.classList.remove('display-none');
