@@ -253,6 +253,11 @@ input[type="number"]:focus {
     color: white;
 }
 
+.action-btn.timer-stop {
+    background-color: #bdc3c7 !important;
+    color: #2c3e50 !important;
+}
+
 .action-btn.secondary {
     background-color: #bdc3c7;
     color: #2c3e50;

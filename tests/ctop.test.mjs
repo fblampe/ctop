@@ -100,7 +100,7 @@ test('start timer button shows remaining time and active state label', async ({ 
   expect(remaining).toMatch(/^\d{2}:\d{2}$/)
 })
 
-test('start timer then reset hides remaining time and state label', async ({ page }) => {
+test('start timer then stop hides remaining time and state label', async ({ page }) => {
   await page.click('#nav-timer')
   await page.waitForSelector('#start-timer')
 
@@ -110,34 +110,54 @@ test('start timer then reset hides remaining time and state label', async ({ pag
   await page.waitForSelector('#timer-display:not(.hidden)')
   await page.waitForSelector('#mode-indicator:not(.hidden)')
 
-  // Reset should hide both the timer display and the mode indicator/state label
-  await page.click('#reset-timer')
+  // Second click on the single button stops the timer (duration unchanged)
+  await page.click('#start-timer')
 
   expect(await page.locator('#timer-display').isHidden()).toBe(true)
   expect(await page.locator('#mode-indicator').isHidden()).toBe(true)
   expect(await page.locator('#mode-text').isVisible()).toBe(false)
 })
 
-test('start with 1s active/rest toggles between active and rest label', async ({ page }) => {
+test('button label reflects isActive and durationsEdited state', async ({ page }) => {
   await page.click('#nav-timer')
   await page.waitForSelector('#start-timer')
 
   await page.fill('#active-duration', '1')
   await page.fill('#rest-duration', '1')
 
-  // Start -> initial mode should be active
+  // Start -> isActive true, durationsEdited false -> label stop (per state rule)
   await page.click('#start-timer')
   await page.waitForSelector('#timer-display:not(.hidden)')
-  expect((await page.locator('#mode-text').innerText()).trim()).toContain('Active')
+  await page.waitForTimeout(50)
+  expect((await page.locator('#start-timer').innerText()).trim()).toBe('stop')
 
-  // Wait long enough for the 1s active interval to complete and switch to rest
-  await page.waitForTimeout(1200)
-  expect((await page.locator('#mode-text').innerText()).trim()).toContain('Rest')
+  // Running, durations unchanged -> label stop
+  expect((await page.locator('#start-timer').innerText()).trim()).toBe('stop')
 
-  // Start again to confirm rest can switch back to active
+  // Stop -> isActive false -> label start
   await page.click('#start-timer')
-  await page.waitForTimeout(200)
-  expect((await page.locator('#mode-text').innerText()).trim()).toContain('Active')
+  await page.waitForTimeout(50)
+  expect((await page.locator('#start-timer').innerText()).trim()).toBe('start')
+
+  // Start again -> isActive true, durationsEdited false -> label stop
+  await page.click('#start-timer')
+  await page.waitForSelector('#timer-display:not(.hidden)')
+  await page.waitForTimeout(50)
+  expect((await page.locator('#start-timer').innerText()).trim()).toBe('stop')
+
+  // Edit durations while running -> durationsEdited true, label start
+  await page.fill('#active-duration', '2')
+  expect((await page.locator('#start-timer').innerText()).trim()).toBe('start')
+
+  await page.fill('#active-duration', '2')
+  expect((await page.locator('#start-timer').innerText()).trim()).toBe('start')
+
+  // Edited-durations branch: running + edited -> restart with new durations,
+  // durationsEdited cleared so label becomes stop (running, durations unchanged)
+  await page.click('#start-timer')
+  await page.waitForSelector('#timer-display:not(.hidden)')
+  expect(await page.locator('#timer-display').isVisible()).toBe(true)
+  expect((await page.locator('#start-timer').innerText()).trim()).toBe('stop')
 })
 
 test('swiping on heart screen toggles to timer screen and back', async ({ page }) => {

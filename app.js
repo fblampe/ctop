@@ -17,6 +17,7 @@
             restDuration: 15,
             remainingTime: 0,
             mode: 'active', // 'active' or 'rest'
+            durationsEdited: false,
         }
     };
 
@@ -108,7 +109,6 @@
 
     // ============= TIMER LOGIC =============
     const startTimerBtn = document.getElementById('start-timer');
-    const resetTimerBtn = document.getElementById('reset-timer');
     const activeDurationInput = document.getElementById('active-duration');
     const restDurationInput = document.getElementById('rest-duration');
     const timerDisplay = document.getElementById('timer-display');
@@ -158,20 +158,20 @@
         // Reset display elements
         timerDisplay.classList.remove('hidden');
         modeIndicator.classList.remove('hidden');
-        
+
         updateTimerDisplay();
 
         const loop = () => {
             if (state.timer.isActive) {
                 const elapsed = performance.now() - state.timer.startTime;
                 const secondsElapsed = Math.floor(elapsed / 1000);
-                
+
                 state.timer.remainingTime = (state.timer.mode === 'rest' ? restDuration : activeDuration) - secondsElapsed;
                 updateTimerDisplay();
 
                 if (state.timer.remainingTime <= 0) {
                     playBeep();
-                    
+
                     if (state.timer.mode === 'active') {
                         state.timer.mode = 'rest';
                         state.timer.startTime = performance.now();
@@ -181,7 +181,7 @@
                         state.timer.remainingTime = activeDuration;
                         state.timer.mode = 'active';
                     }
-                    
+
                     updateTimerDisplay();
                 }
 
@@ -190,6 +190,38 @@
         };
 
         requestAnimationFrame(loop);
+    }
+
+    function toggleTimer() {
+        const editedDurations = state.timer.durationsEdited;
+
+        // Branch 1: nothing running -> start, label flips to stop (running, durations unchanged)
+        if (!state.timer.isActive) {
+            state.timer.durationsEdited = false;
+            startTimer();
+            setTimerButtonLabel();
+            return;
+        }
+
+        // Branch 2: running, durations unchanged -> stop, label stop
+        if (!editedDurations) {
+            state.timer.isActive = false;
+            resetTimer();
+            setTimerButtonLabel();
+            return;
+        }
+
+        // Branch 3: running, durations edited -> restart with the new durations,
+        // durationsEdited cleared so label flips to stop (now running, unchanged)
+        startTimer();
+        state.timer.durationsEdited = false;
+        setTimerButtonLabel();
+    }
+
+    function setTimerButtonLabel() {
+        const isStop = state.timer.isActive && !state.timer.durationsEdited;
+        startTimerBtn.textContent = isStop ? 'stop' : 'start';
+        startTimerBtn.classList.toggle('timer-stop', isStop);
     }
 
     function resetTimer() {
@@ -327,16 +359,19 @@
     tapButton.addEventListener('click', handleTap);
     resetHeartRateButton.addEventListener('click', resetHeartRate);
 
-    startTimerBtn.addEventListener('click', startTimer);
-    resetTimerBtn.addEventListener('click', resetTimer);
+    startTimerBtn.addEventListener('click', toggleTimer);
 
-    // Allow Enter key to start timer
+    // Allow Enter key to toggle timer (same button behavior)
     [activeDurationInput, restDurationInput].forEach(input => {
         input.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
                 e.preventDefault();
-                startTimerBtn.click();
+                toggleTimer();
             }
+        });
+        input.addEventListener('input', () => {
+            state.timer.durationsEdited = true;
+            setTimerButtonLabel();
         });
     });
 
