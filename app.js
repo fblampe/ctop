@@ -27,7 +27,6 @@
     const bpmUnitElement = document.querySelector('.bpm-unit');
     const hintElement = document.querySelector('.hint');
     const tapButton = document.getElementById('tap-button');
-    const resetHeartRateButton = document.getElementById('reset-heart');
 
     // Minimum taps before showing BPM estimate
     const MIN_TAPS_FOR_BPM = 3;
@@ -354,7 +353,6 @@
 
     // ============= EVENT LISTENERS =============
     tapButton.addEventListener('click', handleTap);
-    resetHeartRateButton.addEventListener('click', resetHeartRate);
 
     startTimerBtn.addEventListener('click', toggleTimer);
 
